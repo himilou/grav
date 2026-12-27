@@ -98,9 +98,8 @@ public:
 
         // Remove dead objects. unique_ptr deletes them for us.
         objects.erase(
-            std::remove_if(objects.begin(), objects.end(),
-                           [](const std::unique_ptr<Object>& o) { return o->isDead(); }),
-            objects.end());
+                        std::remove_if(objects.begin(), objects.end(), isObjectDead),
+                                    objects.end());
     }
 
     // Drawn in order, so later objects appear on top.
@@ -111,6 +110,12 @@ public:
     }
 
 private:
+    // Used by remove_if in update(). Static, so remove_if can call it
+    // without a World object.
+    static bool isObjectDead(const std::unique_ptr<Object>& object) {
+        return object->isDead();
+    }
+
     std::vector<std::unique_ptr<Object>> objects;
     std::vector<std::unique_ptr<Object>> spawned;  // waiting to join
 };
@@ -181,7 +186,7 @@ public:
 private:
     float angle = 0;
     float thrust =  500.00;
-    float time_till_expiry = 5.0f;  // seconds
+    float time_till_expiry = 1.5f;  // seconds
      SDL_Color color = { 100, 100, 255, 255 };
 
 };
