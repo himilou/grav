@@ -1,0 +1,9 @@
+# depslib dependency file v1.0
+1798328621 source:/home/himilou/Source/C/sdltest/sdltest/main.cpp
+	<SDL3/SDL.h>
+	<SDL3/SDL_main.h>
+	<cmath>
+	<cstddef>
+	<memory>
+	<vector>
+
